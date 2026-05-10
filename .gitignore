@@ -1,0 +1,22 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+.env
+.env.local
+
+.vscode/
+.idea/
+.DS_Store
+
+# Tokens live OUTSIDE the repo at ~/.config/oura-mcp/tokens.json — never here
+# (the .gitignore line below is belt-and-suspenders in case anyone copies
+# a token file into the repo by mistake)
+tokens.json
+*.tokens.json
