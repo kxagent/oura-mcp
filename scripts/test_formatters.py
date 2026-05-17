@@ -4,18 +4,12 @@ Asserts each formatter produces a header + separator + data rows from mock
 fixtures, and that empty input produces the documented placeholder string.
 
 Usage:
-    .venv/bin/python scripts/test_formatters.py        (Linux/WSL)
-    .venv\\Scripts\\python.exe scripts\\test_formatters.py  (Windows)
+    .venv/bin/python scripts/test_formatters.py
 """
 
 from __future__ import annotations
 
 import sys
-
-# Force UTF-8 stdout on Windows so emoji print marks (✓) don't crash on cp1252.
-if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
 
 # Make src/ importable when run as a plain script.
 from pathlib import Path
