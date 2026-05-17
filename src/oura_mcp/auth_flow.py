@@ -160,7 +160,7 @@ def main() -> int:
     auth_url = f"{OURA_AUTH_URL}?{urllib.parse.urlencode(auth_params)}"
 
     print(f"→ Redirect URI: {redirect_uri}")
-    print(f"→ Open this URL in your browser:\n\n{auth_url}\n")
+    print(f"→ Open this URL in your browser (Windows side is fine):\n\n{auth_url}\n")
     threading.Thread(target=lambda: webbrowser.open(auth_url), daemon=True).start()
 
     print("→ Waiting up to 120 seconds for the callback...")
@@ -226,8 +226,7 @@ def main() -> int:
         print(f"❌ Failed to save tokens: {e}", file=sys.stderr)
         return 1
 
-    from .config import TOKEN_FILE
-    print(f"✅ Tokens saved to {TOKEN_FILE}.")
+    print("✅ Tokens saved to ~/.config/oura-mcp/tokens.json (0600).")
     print("   You can now restart Claude Desktop and use the oura MCP tools.")
     return 0
 

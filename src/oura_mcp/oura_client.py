@@ -21,8 +21,8 @@ from .config import (
 
 
 _REFRESH_EXPIRED_MSG = (
-    "Refresh token expired or revoked. Run `oura-auth` "
-    "to re-authenticate, then retry."
+    "Refresh token expired or revoked. Run `oura-auth` in WSL to "
+    "re-authenticate, then retry."
 )
 
 

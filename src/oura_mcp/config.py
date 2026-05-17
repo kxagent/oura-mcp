@@ -5,16 +5,12 @@ from __future__ import annotations
 import json
 import os
 import stat
-import sys
 import time
 from pathlib import Path
 from typing import Optional
 
 import httpx
 from pydantic import BaseModel, Field
-
-# True on Windows. Used to skip POSIX-only safety checks (DrvFs guard).
-_IS_WINDOWS = sys.platform == "win32"
 
 # ---- Oura API constants ------------------------------------------------------
 
@@ -68,12 +64,7 @@ def _on_drvfs(path: Path) -> bool:
 
     DrvFs silently ignores chmod 0600 — token files there appear 0777 to other
     Windows processes. Refuse to operate in that case.
-
-    On Windows-native this check is meaningless (no DrvFs); always returns False.
-    Windows file protection relies on NTFS ACL inheritance from %USERPROFILE%.
     """
-    if _IS_WINDOWS:
-        return False
     return str(path.resolve()).startswith("/mnt/")
 
 
@@ -92,21 +83,6 @@ def save_tokens(tokens: Tokens) -> None:
             "WSL DrvFs silently ignores chmod 0600. Move tokens to ext4 "
             "(e.g., ~/.config/oura-mcp/) and retry."
         )
-
-    if _IS_WINDOWS:
-        # Windows: rely on NTFS ACL inheritance from %USERPROFILE% (user-only by default).
-        # umask + chmod are POSIX-only and silently no-op here; skip to avoid confusion.
-        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        tmp_path = TOKEN_FILE.with_suffix(".json.tmp")
-        payload = tokens.model_dump_json(indent=2).encode("utf-8")
-        fd = os.open(tmp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
-        try:
-            os.write(fd, payload)
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-        os.replace(tmp_path, TOKEN_FILE)
-        return
 
     CONFIG_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
 
