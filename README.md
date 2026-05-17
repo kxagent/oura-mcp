@@ -1,6 +1,8 @@
 # oura-mcp
 
-Personal Python MCP server bridging the Oura Ring API to Claude Desktop on Windows. Runs in WSL2 over stdio.
+Personal Python MCP server bridging the Oura Ring API to Claude Desktop on Windows. Runs in WSL2 over stdio, OR installed directly on Windows-native Python.
+
+**Windows-native install:** see `docs/windows-install.md`. This is Tyler's chosen runtime as of 2026-05-17 — Claude Desktop calls the venv'd `oura-mcp.exe` directly with no WSL bridge. The rest of this README documents the WSL2 install for reference.
 
 ---
 
